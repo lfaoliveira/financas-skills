@@ -33,7 +33,7 @@ description: Orienta a apuração de imposto de renda e regras tributárias sobr
 - **Isenção de R$ 20 mil:** é sobre o total **vendido** no mês em todas as contas, não sobre o lucro. Passou, tributa todo o lucro do mês.
 - **Dividendos de empresas brasileiras:** retenção de 10% só quando a mesma empresa paga mais de R$ 50 mil no mês à mesma pessoa (Lei 15.270/2025).
 - **JCP:** 17,5% na fonte, definitivo, desde 2026 (LC 224/2025; antes 15%).
-- **Rendimentos de FII:** isentos se atendidas as condições legais de cotistas, negociação e participação. Confirme na regra vigente.
+- **Rendimentos de FII:** isentos para o cotista se atendidas as condições legais de cotistas, negociação e participação. Confirme na regra vigente. Desde 2027, o próprio fundo paga 5% sobre o que recebe de LCI, LCA, CRI, CRA e LIG de emissões novas (Lei 15.588/2026, arts. 36 e 38).
 - **Dividendos de BDR:** o enquadramento não tem ato específico da Receita e as fontes divergem (carnê-leão ou 15% anual). Apresente como ponto em aberto e recomende contador.
 - **Exterior (Lei 14.754/2023):** perdas compensam ganhos no exterior no mesmo ano e o saldo passa para anos seguintes. Imposto pago fora é compensável até o limite devido aqui, com acordo ou reciprocidade, e não passa para outros anos.
 - **Prejuízo em bolsa:** compensa sem prazo, no mesmo grupo: operações comuns (ações, ETFs de ações, BDRs), day trade e FIIs separadamente.

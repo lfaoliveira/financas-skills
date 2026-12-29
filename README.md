@@ -1,6 +1,6 @@
 # Skills de finanças
 
-[![CI](https://github.com/brunoqualhato/financas-skills/actions/workflows/ci.yml/badge.svg)](https://github.com/brunoqualhato/financas-skills/actions/workflows/ci.yml)
+[![CI](https://github.com/lfaoliveira/financas-skills/actions/workflows/ci.yml/badge.svg)](https://github.com/lfaoliveira/financas-skills/actions/workflows/ci.yml)
 [![Python 3.9+](https://img.shields.io/badge/python-3.9+-blue.svg)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
@@ -45,6 +45,4 @@ Você pode rodar os testes unitários diretamente ou usar os alvos do `Makefile`
 ```sh
 make test            # Executa os testes unitários nativos
 make demo            # Executa validação de carteira e relatório mensal de exemplo
-make install         # Ativa as skills no workspace local (.gemini/skills)
-make install-global  # Ativa as skills globalmente (~/.gemini/config/skills)
 ```
