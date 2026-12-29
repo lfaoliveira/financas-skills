@@ -1,14 +1,52 @@
 ---
 name: financas-fiscal
-description: Orienta a apuração de imposto de renda e regras tributárias sobre investimentos no Brasil e exterior. Use para calcular tributação de ações na B3, FIIs, renda fixa, ETFs, ativos no exterior (Lei 14.754/2023), compensação de prejuízos acumulados e recolhimento de DARF.
+description: Orienta a apuração de imposto de renda e regras tributárias sobre investimentos no Brasil e exterior. Use para calcular tributação de ações na B3, FIIs, renda fixa, fundos, ETFs, BDRs, criptoativos, ativos no exterior (Lei 14.754/2023), compensação de prejuízos acumulados e recolhimento de DARF.
 ---
 
-# Tributação de investimentos
+# Tributação de investimentos (pessoa física, Brasil)
 
-1. **Ações B3 e mercado à vista.** Para operações comuns (swing trade), verifique se o total das vendas no mês calendário ficou em até R$ 20.000,00 (faixa de isenção de ganho de capital para pessoas físicas). Acima de R$ 20.000,00 em vendas, o ganho líquido total do mês é tributado a 15%. Para day-trade, a alíquota é de 20% sobre o ganho líquido sem faixa de isenção. Deduza custos operacionais, corretagem e taxas da B3 da base tributável e desconte o IRRF retido na fonte ("dedo-duro").
-2. **Fundos Imobiliários (FIIs) e FIAGROs.** Alienação de cotas é tributada à alíquota fixa de 20% sobre o ganho de capital, sem qualquer faixa de isenção por volume de vendas. Rendimentos periódicos distribuídos a pessoas físicas são isentos de IR se o fundo for negociado exclusivamente em bolsa ou balcão organizado, possuir no mínimo 100 cotistas e o beneficiário detiver menos de 10% das cotas.
-3. **Investimentos internacionais (Lei 14.754/2023).** A partir de 01/01/2024, rendimentos e ganhos de capital com ativos no exterior (ações, ETFs, REITs, bonds) são tributados à alíquota definitiva de 15% na Declaração de Ajuste Anual (DAA). A antiga isenção mensal de R$ 35.000 para vendas de bens no exterior foi extinta. Perdas no exterior podem ser compensadas com ganhos de mesma natureza no mesmo ano-calendário. Imposto retido na fonte no exterior (como os 30% sobre dividendos nos EUA) pode ser compensado até o limite do imposto devido no Brasil, respeitados acordos de bitributação ou reciprocidade.
-4. **Renda fixa brasileira.** Verifique o prazo entre a aplicação e o resgate/vencimento para aplicar a tabela regressiva de IR retido na fonte: 22,5% (até 180 dias), 20,0% (181 a 360 dias), 17,5% (361 a 720 dias) e 15,0% (acima de 720 dias). Para resgates antes de 30 dias corridos, aplique primeiro a tabela regressiva do IOF (de 96% no 1º dia a 0% no 30º dia) antes de apurar o IR. Confirme isenção de IR para pessoas físicas em LCI, LCA, CRI, CRA e Debêntures Incentivadas (Lei 12.431/2011).
-5. **Compensação de prejuízos e DARF.** Prejuízos acumulados podem ser compensados indefinidamente em meses futuros, mas apenas dentro do mesmo grupo de operações (operações comuns de ações com ações; day-trade com day-trade; FIIs com FIIs). O imposto apurado em bolsa deve ser pago via DARF sob o código 6015 até o último dia útil do mês subsequente ao das operações. Não recolha DARF com valor inferior a R$ 10,00 (acumule para o próximo período em que o total atingir o limite mínimo).
+**Regras conferidas em 28/12/2026. Antes de calcular, pesquise mudanças posteriores** em Receita Federal ou Planalto: as alíquotas mudaram em 2026 e mudam de novo em 2027. Se não confirmar, diga isso.
 
-Entregue memória de cálculo, alíquotas aplicadas, prejuízos compensados, valor líquido a recolher e instruções para a DAA.
+## Regra por produto
+
+| Produto | IR | Isenção mensal | Quem recolhe |
+|---|---|---|---|
+| CDB, RDB, Tesouro Direto | 22,5% até 180 dias; 20% até 360; 17,5% até 720; 15% acima | Não | Fonte |
+| LCI, LCA, CRI, CRA, LIG emitidas até 31/12/2026 | Isento | - | - |
+| As mesmas, emitidas a partir de 01/01/2027 | 5% | Não | Fonte |
+| Debênture incentivada | Isento | - | - |
+| Fundo de renda fixa ou multimercado | Tabela regressiva + come-cotas | Não | Fonte |
+| Fundo de ações | 15% no resgate, sem come-cotas | Não | Fonte |
+| Ações, operação comum | 15% | Vendas até R$ 20 mil no mês | Investidor, DARF 6015 |
+| ETF de ações ou de cripto na B3 | 15% | **Não** | Investidor, DARF 6015 |
+| ETF de renda fixa | 25%, 20% ou 15%, conforme prazo médio da carteira | Não | Fonte |
+| BDR | 15% no ganho | **Não** | Investidor, DARF 6015 |
+| FII e Fiagro | 20% no ganho | Não | Investidor, DARF 6015 |
+| Cripto em corretora nacional | 15% a 22,5% no ganho | Vendas até R$ 35 mil no mês, somando todas | Investidor, DARF 4600 |
+| Aplicação ou cripto no exterior | 15% na declaração anual | Não | Investidor |
+| Day trade | 20% | Não | Investidor, DARF 6015 |
+
+## Detalhes que mudam a conta
+
+- **IOF:** incide sobre o rendimento em resgates antes de 30 dias, de 96% no 1º dia a zero no 30º, e vem antes do IR. Não incide em fundos de ações.
+- **Come-cotas:** último dia útil de maio e novembro, 15% (longo prazo) ou 20% (curto prazo). No resgate paga-se só a diferença.
+- **Isenção de R$ 20 mil:** é sobre o total **vendido** no mês em todas as contas, não sobre o lucro. Passou, tributa todo o lucro do mês.
+- **Dividendos de empresas brasileiras:** retenção de 10% só quando a mesma empresa paga mais de R$ 50 mil no mês à mesma pessoa (Lei 15.270/2025).
+- **JCP:** 17,5% na fonte, definitivo, desde 2026 (LC 224/2025; antes 15%).
+- **Rendimentos de FII:** isentos se atendidas as condições legais de cotistas, negociação e participação. Confirme na regra vigente.
+- **Dividendos de BDR:** o enquadramento não tem ato específico da Receita e as fontes divergem (carnê-leão ou 15% anual). Apresente como ponto em aberto e recomende contador.
+- **Exterior (Lei 14.754/2023):** perdas compensam ganhos no exterior no mesmo ano e o saldo passa para anos seguintes. Imposto pago fora é compensável até o limite devido aqui, com acordo ou reciprocidade, e não passa para outros anos.
+- **Prejuízo em bolsa:** compensa sem prazo, no mesmo grupo: operações comuns (ações, ETFs de ações, BDRs), day trade e FIIs separadamente.
+- **DARF 6015 e 4600:** até o último dia útil do mês seguinte. Abaixo de R$ 10, acumule.
+
+## Entrega
+
+Calcule em Python. Mostre base, alíquota, prejuízo compensado, valor líquido, vencimento do DARF e fonte da regra com data. Não preencha nem envie declaração ou DARF. Casos com exterior, BDR ou valores altos: recomende contador.
+
+## Fontes
+
+- [Isenções em bolsa, Receita](https://www.gov.br/receitafederal/pt-br/assuntos/meu-imposto-de-renda/pagamento/renda-variavel/bolsa-de-valores-1/isencoes)
+- [Lei 15.588/2026](https://normas.leg.br/?urn=urn:lex:br:federal:lei:2026-12-15;15588)
+- [Lei 14.754/2023](https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/lei/l14754.htm)
+- [Dividendos, Receita](https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2025/dezembro/receita-federal-atualiza-normas-relativas-ao-imposto-sobre-a-renda-das-pessoas-fisicas)
+- [Guia de tributação da B3](https://atendimento.b3.com.br/sys_attachment.do?sys_id=9f2f5d101b312d106b982fc13b4bcb67)

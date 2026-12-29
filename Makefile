@@ -11,11 +11,6 @@ demo:
 	@echo "\n=== 3. Gerando relatório mensal com conciliação e XIRR ==="
 	python3 skills/financas-carteira/scripts/mensal.py skills/financas-carteira/references/mensal-exemplo.json skills/financas-carteira/references/movimentos-exemplo.csv
 
-install:
-	./install.sh
-
-install-global:
-	./install.sh --global
 
 clean:
 	find . -type d -name "__pycache__" -exec rm -rf {} +

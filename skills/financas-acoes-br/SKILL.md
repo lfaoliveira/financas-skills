@@ -1,14 +1,27 @@
 ---
 name: financas-acoes-br
-description: Analisa fundamentos, resultados, dividendos e valuation de ações brasileiras listadas na B3. Use para pesquisar ou comparar empresas, setores e classes de ações no Brasil.
+description: Analisa fundamentos, resultados, dividendos e valuation de ações brasileiras e ETFs listados na B3. Use para pesquisar ou comparar empresas, setores e classes de ações no Brasil.
 ---
 
-# Ações brasileiras
+# Ações e ETFs da B3
 
-1. Confirme ticker, classe, emissor e período. Para preços e múltiplos, registre data e hora da cotação e indique eventual atraso. Consulte ITR, DFP, fatos relevantes e documentos de RI. Priorize demonstrações consolidadas e use a versão reapresentada quando aplicável. [Dados abertos da CVM](https://dados.cvm.gov.br/)
-2. Compare o trimestre com o mesmo trimestre do ano anterior e use os últimos 12 meses quando houver dados. Reconcilie números reportados e ajustados. Se o fluxo de caixa trimestral for derivado de uma demonstração acumulada, subtraia o acumulado anterior.
-3. Para empresas não financeiras, examine crescimento, margens, geração de caixa, dívida e vencimentos. Para bancos, avalie ROE, inadimplência, custo de crédito e capital regulatório. Para seguradoras, inclua sinistralidade e solvência.
-4. Em comparações, alinhe período, setor e tratamento de itens extraordinários. Para proventos, diferencie anúncio, data-com e pagamento e separe distribuições recorrentes de extraordinárias.
-5. Quando houver pedido de valuation, explicite premissas de crescimento, margem e desconto ou múltiplos. Mostre uma faixa e diga o que alteraria a tese. Identifique métricas indisponíveis e múltiplos cujo denominador comprometa a interpretação.
+Se o usuário não tiver reserva de emergência formada, analise a posição, mas não sugira comprar mais.
 
-Entregue síntese, tabela de métricas com períodos e fontes e riscos específicos da empresa.
+## Ações
+
+1. **Identidade e dados:** confirme ticker, classe, emissor e período. Registre data e hora da cotação. Use ITR, DFP, fatos relevantes e RI, com demonstrações consolidadas e a versão reapresentada quando houver. [Dados da CVM](https://dados.cvm.gov.br/)
+2. **Resultado:** compare com o mesmo trimestre do ano anterior e use 12 meses. Reconcilie reportado e ajustado. Para fluxo de caixa trimestral, subtraia o acumulado anterior.
+3. **Por setor:** não financeiras: crescimento, margens, caixa, dívida e vencimentos. **Bancos: ROE, inadimplência, custo de crédito, capital regulatório e tributação do setor**; não use EBITDA nem dívida líquida. Seguradoras: sinistralidade e solvência.
+4. **Definições divergem entre sites:** inadimplência acima de 90 dias, por exemplo, varia com o perímetro. Fique com o documento do emissor e diga qual definição usou.
+5. **Proventos:** separe data-com, pagamento, dividendo e JCP, e recorrente de extraordinário. Um extraordinário infla o yield de 12 meses. JCP tem IR na fonte: mostre o líquido (`financas-fiscal`).
+6. **Valuation, se pedido:** explicite crescimento, margem e desconto ou múltiplos. Mostre uma faixa e o que mudaria a tese.
+
+## ETFs da B3
+
+Veja índice e metodologia, composição atual, taxa, patrimônio, volume e diferença para o índice. Olhe os ativos por dentro: ETF de cripto soma com cripto direta. ETF não tem a isenção de R$ 20 mil das ações.
+
+## Tamanho e entrega
+
+Mostre o peso na carteira e a concentração em um emissor. Se a posição for pequena, diga que o efeito no patrimônio é pequeno e mantenha a análise curta.
+
+Entregue síntese, tabela de métricas com período e fonte, e riscos específicos.

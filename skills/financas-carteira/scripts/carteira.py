@@ -10,8 +10,9 @@ from urllib.error import URLError
 from urllib.parse import urlencode
 from urllib.request import urlopen
 
-LISTADOS = {"acao_br", "fii", "internacional"}
-CLASSES = LISTADOS | {"renda_fixa"}
+LISTADOS = {"acao_br", "etf_br", "fii", "internacional"}
+CONTRATOS = {"renda_fixa", "fundo"}
+CLASSES = LISTADOS | CONTRATOS | {"cripto"}
 SERIES = {
     "cdi": (12, "% ao dia"),
     "meta_selic": (432, "% ao ano"),
@@ -21,6 +22,7 @@ CAMPOS_POSICAO = {
     "classe", "ticker", "bolsa", "moeda", "quantidade", "preco_medio",
     "id_titulo", "produto", "emissor", "indexador", "taxa_contratada",
     "valor_aplicado", "data_aplicacao", "vencimento", "liquidez",
+    "saldo_atual", "custodiante",
 }
 
 
@@ -60,6 +62,7 @@ def plano(carteira):
     if not isinstance(posicoes, list) or not posicoes:
         raise ValueError("informe pelo menos uma posição")
     grupos = {}
+    avisos = []
     for indice, posicao in enumerate(posicoes, 1):
         try:
             if not isinstance(posicao, dict):
@@ -78,13 +81,20 @@ def plano(carteira):
                 bolsa = texto(posicao, "bolsa").upper()
                 identidade = (bolsa, ticker)
                 pesquisa = {"ticker": ticker, "bolsa": bolsa}
+                if classe == "acao_br" and ticker.endswith("11"):
+                    avisos.append(f"{ticker}: final 11 pode ser ETF, FII ou unit; confirme a classe antes de aplicar regra de IR")
+            elif classe == "cripto":
+                ticker = texto(posicao, "ticker").upper()
+                custodiante = texto(posicao, "custodiante")
+                identidade = ("cripto", custodiante.casefold(), ticker)
+                pesquisa = {"ticker": ticker, "custodiante": custodiante}
             else:
                 produto = texto(posicao, "produto")
                 emissor = texto(posicao, "emissor")
                 id_titulo = texto(posicao, "id_titulo")
-                identidade = ("renda_fixa", emissor.casefold(), id_titulo.casefold())
+                identidade = (classe, emissor.casefold(), id_titulo.casefold())
                 pesquisa = {"produto": produto, "emissor": emissor, "id_titulo": id_titulo}
-            for campo in ("quantidade", "preco_medio", "valor_aplicado"):
+            for campo in ("quantidade", "preco_medio", "valor_aplicado", "saldo_atual"):
                 if posicao.get(campo) is not None:
                     numero(posicao, campo)
             aplicacao = posicao.get("data_aplicacao")
@@ -107,7 +117,7 @@ def plano(carteira):
             grupo["posicoes"].append(posicao)
         except ValueError as erro:
             raise ValueError(f"posição {indice}: {erro}") from None
-    return {"data_base": str(data_base), "perfil": perfil, "ativos": list(grupos.values())}
+    return {"data_base": str(data_base), "perfil": perfil, "ativos": list(grupos.values()), "avisos": avisos}
 
 
 def macro(data_base):
@@ -166,6 +176,7 @@ def calcular_ir_comando(termo1, termo2=None):
         except ValueError:
             raise ValueError("informe a quantidade de dias ou duas datas no formato AAAA-MM-DD") from None
     res = aliquota_ir(dias)
+    res["aplicacao"] = "CDB, RDB, Tesouro Direto; não vale para LCI/LCA, ações, ETFs, cripto ou fundos de ações"
     if termo2 is not None:
         res["data_inicio"] = str(data_iso(termo1))
         res["data_fim"] = str(data_iso(termo2))

@@ -8,7 +8,7 @@ Para analisar seus investimentos, envie ao agente uma lista como esta, substitui
 
 > Analise minha carteira ativo por ativo. Tenho 20 PETR4, 5 HGLG11, 2,5 VOO e um CDB do Banco X a 110% do CDI com vencimento em outubro de 2027. Meu objetivo é renda e crescimento em cinco anos. Verifique cotações, fundamentos, proventos, notícias e riscos políticos e setoriais. Diga em quais condições faz sentido comprar, manter, reduzir ou vender cada ativo e cite as fontes.
 
-Você também pode copiar e preencher o [modelo JSON](skills/financas-carteira/references/carteira-exemplo.json). Use a data à qual as posições se referem. Para ativos listados, informe ticker, bolsa e moeda. Quantidade e custo ajudam no cálculo da alocação, renda e efeitos de saída. Para renda fixa, informe produto, emissor, identificador local, indexador, taxa, aplicação, vencimento e liquidez, quando disponíveis.
+Você também pode copiar e preencher o [modelo JSON](skills/financas-carteira/references/carteira-exemplo.json). Use a data à qual as posições se referem. Para ativos listados, informe ticker, bolsa e moeda. Quantidade e custo ajudam no cálculo da alocação, renda e efeitos de saída. Para renda fixa, informe produto, emissor, identificador local, indexador, taxa, aplicação, vencimento e liquidez, quando disponíveis. Classes aceitas: `acao_br`, `etf_br`, `fii`, `internacional`, `renda_fixa`, `fundo` e `cripto`.
 
 A entrada principal é a [skill de carteira](skills/financas-carteira/SKILL.md). Ela orienta o agente a pesquisar cada ativo pela web e usar as skills especializadas de [ações](skills/financas-acoes-br/SKILL.md), [FIIs](skills/financas-fiis/SKILL.md), [mercado internacional](skills/financas-internacional/SKILL.md), [renda fixa](skills/financas-renda-fixa/SKILL.md) e [tributação/fiscal](skills/financas-fiscal/SKILL.md).
 
@@ -36,7 +36,7 @@ python3 skills/financas-carteira/scripts/mensal.py \
   skills/financas-carteira/references/movimentos-exemplo.csv
 ```
 
-O relatório calcula variação patrimonial, resultado em reais após fluxos, conciliação de quantidades/custos, projeção de metas com inflação, rebalanceamento de aportes e rentabilidade anualizada do investidor (**XIRR/TIR**).
+O relatório calcula variação patrimonial, resultado em reais após fluxos, conciliação de quantidades/custos, projeção de metas com inflação, rebalanceamento de aportes e retorno percentual do mês (Dietz modificado, sem anualizar). O XIRR só é calculado com 12 meses ou mais de fluxos.
 
 ## Testes automatizados e atalhos
 

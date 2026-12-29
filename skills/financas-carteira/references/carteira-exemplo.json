@@ -41,6 +41,29 @@
       "data_aplicacao": "2026-10-01",
       "vencimento": "2027-10-01",
       "liquidez": "no vencimento"
+    },
+    {
+      "classe": "etf_br",
+      "ticker": "BOVA11",
+      "bolsa": "B3",
+      "moeda": "BRL",
+      "quantidade": 2
+    },
+    {
+      "classe": "cripto",
+      "ticker": "BTC",
+      "custodiante": "Corretora de exemplo",
+      "moeda": "BRL",
+      "saldo_atual": "300.00"
+    },
+    {
+      "classe": "fundo",
+      "id_titulo": "FUNDO-01",
+      "produto": "Fundo RF de exemplo",
+      "emissor": "Gestora de exemplo",
+      "moeda": "BRL",
+      "saldo_atual": "450.00",
+      "liquidez": "D+1"
     }
   ]
 }

@@ -4,11 +4,11 @@
 
 Aceite uma lista em linguagem natural, tabela ou arquivo JSON. Converta a lista para o formato de [exemplo](carteira-exemplo.json), preservando lotes. O usuário também pode editar uma cópia do exemplo. Os valores do exemplo são fictícios. Para a primeira rodada, ticker e bolsa bastam para pesquisar um ativo listado. Se bolsa ou moeda forem inferidas, confirme a identificação em fonte pública e registre a inferência. Quantidade, custo e perfil são opcionais para a pesquisa e necessários apenas para conclusões que dependam deles.
 
-Para renda fixa, use um ID local por título e identifique produto e emissor. Solicite a taxa contratada, indexador, data de aplicação, carência, vencimento e liquidez quando necessários para estimar o saldo ou avaliar saída. O termo fornecido pelo usuário prevalece para as condições contratadas. Omita campos desconhecidos. Não pesquise identificadores privados, número de conta, quantidade, custo ou outros dados pessoais na web.
+Para renda fixa, use um ID local por título e identifique produto e emissor. Solicite a taxa contratada, indexador, data de aplicação, carência, vencimento e liquidez quando necessários para estimar o saldo ou avaliar saída. O termo fornecido pelo usuário prevalece para as condições contratadas. Para fundos, use a classe `fundo` com id_titulo, produto e emissor (gestora). Para cripto, use `cripto` com ticker e custodiante. Para ETFs da B3, use `etf_br`, nunca `acao_br`. Registre o saldo do app em `saldo_atual`. Omita campos desconhecidos. Não pesquise identificadores privados, número de conta, quantidade, custo ou outros dados pessoais na web.
 
 - Execute `python3 scripts/carteira.py plano ARQUIVO.json` a partir do diretório desta skill para validar e obter uma lista de ativos únicos. Corrija entradas ambíguas com base no material do usuário e preserve todos os lotes na consolidação.
 - Execute `python3 scripts/carteira.py macro AAAA-MM-DD` para obter CDI diário, meta Selic e Dólar PTAX com data, unidade e URL do Banco Central. Use a data de corte da pesquisa, que pode diferir da data-base das posições. Em falha parcial, preserve as séries válidas e consulte o SGS pela web para as restantes. Verifique o IPCA no IBGE e decisões no BCB.
-- Execute `python3 scripts/carteira.py ir DIAS` ou `python3 scripts/carteira.py ir DATA_INICIO DATA_FIM` para apurar a alíquota da tabela regressiva de IR de renda fixa. Para regras de apuração, isenções, B3, FIIs e exterior, use a skill `financas-fiscal`.
+- Execute `python3 scripts/carteira.py ir DIAS` ou `python3 scripts/carteira.py ir DATA_INICIO DATA_FIM` para apurar a alíquota da tabela regressiva de IR de renda fixa. Essa tabela não vale para LCI/LCA, ações, ETFs, cripto ou fundos de ações. Para regras de apuração, isenções, B3, FIIs e exterior, use a skill `financas-fiscal`.
 - Use a busca web para preços, documentos, proventos, notícias e eventos. As consultas externas devem conter somente os identificadores públicos necessários.
 
 ## Pesquisa individual
@@ -22,6 +22,8 @@ Para cada ativo único, confirme a identidade e pesquise os itens abaixo. Use a 
 5. **Valuation e cenário.** Compare preço e métricas com pares compatíveis, histórico ou referência de risco e prazo equivalente. Identifique o que os dados sustentam e o que depende de premissas. Se a conclusão for sensível a uma variável, teste pelo menos um cenário adverso. Se a consulta for histórica, exclua documentos e notícias divulgados depois da data de corte.
 
 ## Relatório de decisão
+
+Reserva de emergência e necessidade de liquidez vêm antes de qualquer sugestão de compra.
 
 Abra com a data de corte e uma tabela de decisão por ativo, seguida de fichas individuais e uma síntese da carteira. Inclua na tabela ação sugerida, razão principal, confiança e gatilho de revisão. Em cada ficha, cite URLs e datas junto de preços, resultados, comunicados e notícias. Distingua fonte primária, dado secundário e inferência.
 

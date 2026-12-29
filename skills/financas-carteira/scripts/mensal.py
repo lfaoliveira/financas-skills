@@ -32,6 +32,7 @@ def moeda(valor):
 
 
 def calcular_xirr(fluxos, palpite=0.1, max_iter=100, tol=1e-7):
+    """XIRR anual. Devolve None abaixo de 365 dias, para não anualizar poucos meses."""
     if not fluxos or len(fluxos) < 2:
         return None
     fluxos_validos = [(d, float(v)) for d, v in fluxos if v != 0]
@@ -40,6 +41,8 @@ def calcular_xirr(fluxos, palpite=0.1, max_iter=100, tol=1e-7):
     if not (has_pos and has_neg):
         return None
     d0 = min(d for d, _ in fluxos_validos)
+    if (max(d for d, _ in fluxos_validos) - d0).days < 365:
+        return None
     r = palpite
     for _ in range(max_iter):
         f = 0.0
@@ -61,6 +64,20 @@ def calcular_xirr(fluxos, palpite=0.1, max_iter=100, tol=1e-7):
         if r <= -0.9999:
             r = -0.9999
     return r
+
+
+def retorno_mes(inicial, final, movimentos, fim):
+    """Dietz modificado: retorno do mês, ponderado pela data dos fluxos, sem anualizar."""
+    fluxo = ZERO
+    base = inicial
+    for dia, tipo, _, _, valor in movimentos:
+        if tipo in {"aporte", "retirada"}:
+            sinal = valor if tipo == "aporte" else -valor
+            fluxo += sinal
+            base += sinal * Decimal(fim.day - dia.day) / Decimal(fim.day)
+    if base <= 0:
+        return None
+    return (final - inicial - fluxo) * CEM / base
 
 
 def simular_meta(meta, saldo):
@@ -266,21 +283,10 @@ def relatorio(config, arquivos):
     fluxo = totais["aporte"] - totais["retirada"]
     if config.get("fluxos_externos_completos") is True and not arquivos:
         raise ValueError("forneça um CSV, ainda que só com cabeçalho, para confirmar o fluxo completo")
-    xirr_anualizado = None
+    retorno_pct = None
     if config.get("fluxos_externos_completos") is True:
-        fluxos = []
-        if inicial > ZERO:
-            fluxos.append((inicio, -float(inicial)))
-        for dia, tipo, _, _, valor in movimentos:
-            if tipo == "aporte" and valor > ZERO:
-                fluxos.append((dia, -float(valor)))
-            elif tipo == "retirada" and valor > ZERO:
-                fluxos.append((dia, float(valor)))
-        if final > ZERO:
-            fluxos.append((fim, float(final)))
-        taxa = calcular_xirr(fluxos)
-        if taxa is not None:
-            xirr_anualizado = str((Decimal(str(taxa)) * CEM).quantize(CENTAVO))
+        retorno = retorno_mes(inicial, final, movimentos, fim)
+        retorno_pct = moeda(retorno) if retorno is not None else None
     resultado = {
         "mes": config["mes"],
         "saldo_abertura_brl": moeda(inicial),
@@ -289,7 +295,7 @@ def relatorio(config, arquivos):
         "variacao_patrimonial_brl": moeda(final - inicial),
         "fluxo_externo_liquido_brl": moeda(fluxo),
         "resultado_apos_fluxos_brl": moeda(final - inicial - fluxo) if config.get("fluxos_externos_completos") is True else None,
-        "xirr_anualizado_pct": xirr_anualizado,
+        "retorno_mes_pct": retorno_pct,
         "conciliacao_quantidades": conciliacao,
         "pesos_fechamento_pct": pesos(saldos),
         "cotacoes_conferidas": verificar_cotacoes(config.get("cotacoes", [])),
